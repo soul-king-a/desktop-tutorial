@@ -1,0 +1,2025 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>EduConnect - Online Tutoring Live Session System</title>
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="EduConnect - Online Tutoring Live Session System"/>
+    <meta property="og:description" content="Complete online tutoring platform with live sessions, attendance tracking, and role-based dashboards for students, tutors, and administrators."/>
+    <meta property="og:url" content="https://www.onspace.ai"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="OnSpace.AI"/>
+    <meta property="og:image" content="https://cdn-ai.onspace.ai/onspace/project/screenshot/online/pre-site/9bff52.jpg"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="EduConnect - Online Tutoring Live Session System"/>
+    <meta name="twitter:description" content="Complete online tutoring platform with live sessions, attendance tracking, and role-based dashboards for students, tutors, and administrators."/>
+    <meta name="twitter:image" content="https://cdn-ai.onspace.ai/onspace/project/screenshot/online/pre-site/9bff52.jpg"/>
+    <meta name="twitter:url" content="https://www.onspace.ai"/>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .dark-mode {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --text-primary: #e4e4e7;
+            --text-secondary: #a1a1aa;
+            --border-color: #27272a;
+        }
+        
+        .light-mode {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease;
+        }
+        
+        .card-bg {
+            background-color: var(--bg-card);
+            border-color: var(--border-color);
+        }
+        
+        .sidebar-bg {
+            background-color: var(--bg-secondary);
+        }
+        
+        .hover-lift {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .notification-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            right: 0;
+        }
+        
+        .session-live {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+<body class="light-mode">
+
+    <!-- Login Page -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center px-4 py-12">
+        <div class="max-w-md w-full">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl mb-4">
+                    <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold mb-2">EduConnect</h1>
+                <p class="text-sm opacity-70">Online Tutoring Live Session System</p>
+            </div>
+            
+            <div class="card-bg rounded-2xl shadow-lg p-8 border">
+                <h2 class="text-2xl font-semibold mb-6">Welcome Back</h2>
+                
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email Address</label>
+                        <input type="email" id="loginEmail" class="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-500 bg-transparent" placeholder="student@educonnect.com" required=""/>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Password</label>
+                        <input type="password" id="loginPassword" class="w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-500 bg-transparent" placeholder="••••••••" required=""/>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="mr-2"/>
+                            <span class="text-sm">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm text-blue-500 hover:underline">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg font-semibold hover:opacity-90 transition">
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                    <p class="text-xs font-medium mb-2">Demo Accounts:</p>
+                    <div class="space-y-1 text-xs">
+                        <div class="flex justify-between">
+                            <span>Student:</span>
+                            <span class="font-mono">student@demo.com / pass123</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Tutor:</span>
+                            <span class="font-mono">tutor@demo.com / pass123</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Admin:</span>
+                            <span class="font-mono">admin@demo.com / pass123</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardPage" class="hidden">
+        <!-- Top Navbar -->
+        <nav class="sidebar-bg border-b sticky top-0 z-40">
+            <div class="px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center">
+                        <button id="menuToggle" class="lg:hidden mr-3 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-graduation-cap text-white"></i>
+                            </div>
+                            <span class="font-bold text-lg hidden sm:block">EduConnect</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-3">
+                        <!-- Search -->
+                        <div class="hidden md:block relative">
+                            <input type="text" placeholder="Search..." class="pl-10 pr-4 py-2 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500 w-64"/>
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                        
+                        <!-- Notifications -->
+                        <button id="notificationBtn" class="relative p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-dot"></span>
+                        </button>
+                        
+                        <!-- Dark Mode Toggle -->
+                        <button id="darkModeToggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        
+                        <!-- User Profile -->
+                        <div class="flex items-center space-x-2 cursor-pointer">
+                            <img id="navUserAvatar" src="https://ui-avatars.com/api/?name=User&amp;background=random" alt="Profile" class="w-8 h-8 rounded-full"/>
+                            <span id="navUserName" class="hidden sm:block font-medium">User</span>
+                        </div>
+                        
+                        <!-- Logout -->
+                        <button id="logoutBtn" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="flex">
+            <!-- Sidebar -->
+            <aside id="sidebar" class="sidebar-bg border-r w-64 min-h-screen fixed lg:static -translate-x-full lg:translate-x-0 transition-transform z-30">
+                <div class="p-6">
+                    <div class="mb-8">
+                        <img id="sidebarUserAvatar" src="https://ui-avatars.com/api/?name=User&amp;background=random" alt="Profile" class="w-16 h-16 rounded-full mx-auto mb-3"/>
+                        <h3 id="sidebarUserName" class="text-center font-semibold">User Name</h3>
+                        <p id="sidebarUserEmail" class="text-center text-sm opacity-70">email@demo.com</p>
+                        <div id="sidebarUserRole" class="text-center mt-2">
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 text-xs rounded-full">Student</span>
+                        </div>
+                    </div>
+                    
+                    <nav class="space-y-2" id="sidebarNav">
+                        <!-- Navigation items will be dynamically generated -->
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="flex-1 p-4 lg:p-8">
+                <div id="contentArea">
+                    <!-- Content will be dynamically loaded here -->
+                </div>
+            </main>
+        </div>
+        
+    </div>
+
+    <!-- Notification Panel (Slide-out) -->
+    <div id="notificationPanel" class="fixed right-0 top-16 h-[calc(100vh-4rem)] w-80 sidebar-bg border-l shadow-2xl transform translate-x-full transition-transform z-50 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-semibold">Notifications</h3>
+                <button id="closeNotifications" class="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="notificationList" class="space-y-3">
+                <!-- Notifications will be dynamically loaded -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // Data Models and Mock Database
+        // ========================================
+        
+        const MOCK_DATA = {
+            users: [
+                {
+                    id: 1,
+                    name: 'Sarah Johnson',
+                    email: 'student@demo.com',
+                    password: 'pass123',
+                    role: 'student',
+                    avatar: 'https://ui-avatars.com/api/?name=Sarah+Johnson&background=4f46e5',
+                    enrolledSubjects: ['mathematics', 'physics', 'chemistry']
+                },
+                {
+                    id: 2,
+                    name: 'Dr. Michael Chen',
+                    email: 'tutor@demo.com',
+                    password: 'pass123',
+                    role: 'tutor',
+                    avatar: 'https://ui-avatars.com/api/?name=Michael+Chen&background=059669',
+                    subjects: ['mathematics', 'physics']
+                },
+                {
+                    id: 3,
+                    name: 'Admin Williams',
+                    email: 'admin@demo.com',
+                    password: 'pass123',
+                    role: 'admin',
+                    avatar: 'https://ui-avatars.com/api/?name=Admin+Williams&background=dc2626'
+                }
+            ],
+            subjects: [
+                { id: 'mathematics', name: 'Mathematics', icon: 'fa-calculator', color: 'blue' },
+                { id: 'physics', name: 'Physics', icon: 'fa-atom', color: 'purple' },
+                { id: 'chemistry', name: 'Chemistry', icon: 'fa-flask', color: 'green' },
+                { id: 'biology', name: 'Biology', icon: 'fa-dna', color: 'teal' },
+                { id: 'english', name: 'English', icon: 'fa-book', color: 'red' }
+            ],
+            sessions: [
+                {
+                    id: 1,
+                    subject: 'mathematics',
+                    tutor: 'Dr. Michael Chen',
+                    title: 'Advanced Calculus - Derivatives',
+                    date: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(),
+                    duration: 60,
+                    status: 'upcoming',
+                    meetingLink: 'https://meet.jit.si/educonnect-math-001',
+                    students: [1]
+                },
+                {
+                    id: 2,
+                    subject: 'physics',
+                    tutor: 'Dr. Michael Chen',
+                    title: 'Quantum Mechanics Basics',
+                    date: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+                    duration: 90,
+                    status: 'completed',
+                    recordingUrl: 'https://example.com/recording-physics-001.mp4',
+                    students: [1]
+                },
+                {
+                    id: 3,
+                    subject: 'chemistry',
+                    tutor: 'Dr. Emily Brown',
+                    title: 'Organic Chemistry - Reactions',
+                    date: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+                    duration: 75,
+                    status: 'scheduled',
+                    meetingLink: 'https://meet.jit.si/educonnect-chem-001',
+                    students: [1]
+                }
+            ],
+            attendance: [
+                { sessionId: 2, studentId: 1, status: 'present', duration: 85 }
+            ],
+            recordings: [
+                {
+                    id: 1,
+                    title: 'Quantum Mechanics Basics',
+                    subject: 'physics',
+                    tutor: 'Dr. Michael Chen',
+                    date: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+                    duration: 90,
+                    url: 'https://example.com/recording-physics-001.mp4',
+                    thumbnail: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&h=225&fit=crop'
+                },
+                {
+                    id: 2,
+                    title: 'Linear Algebra - Matrices',
+                    subject: 'mathematics',
+                    tutor: 'Dr. Michael Chen',
+                    date: new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString(),
+                    duration: 60,
+                    url: 'https://example.com/recording-math-002.mp4',
+                    thumbnail: 'https://images.unsplash.com/photo-1509228627152-72ae9ae6848d?w=400&h=225&fit=crop'
+                },
+                {
+                    id: 3,
+                    title: 'Chemical Bonding',
+                    subject: 'chemistry',
+                    tutor: 'Dr. Emily Brown',
+                    date: new Date(Date.now() - 72 * 60 * 60 * 1000).toISOString(),
+                    duration: 75,
+                    url: 'https://example.com/recording-chem-001.mp4',
+                    thumbnail: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&h=225&fit=crop'
+                }
+            ],
+            notifications: [
+                {
+                    id: 1,
+                    type: 'session',
+                    title: 'Upcoming Session',
+                    message: 'Advanced Calculus starts in 2 hours',
+                    time: new Date(Date.now() - 10 * 60 * 1000).toISOString(),
+                    read: false,
+                    icon: 'fa-video'
+                },
+                {
+                    id: 2,
+                    type: 'recording',
+                    title: 'New Recording Available',
+                    message: 'Quantum Mechanics session has been uploaded',
+                    time: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+                    read: false,
+                    icon: 'fa-play-circle'
+                },
+                {
+                    id: 3,
+                    type: 'announcement',
+                    title: 'System Update',
+                    message: 'New features added to the platform',
+                    time: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+                    read: true,
+                    icon: 'fa-info-circle'
+                }
+            ]
+        };
+
+        // ========================================
+        // State Management
+        // ========================================
+        
+        let currentUser = null;
+        let currentView = 'overview';
+        let isDarkMode = false;
+
+        // ========================================
+        // Utility Functions
+        // ========================================
+        
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        function getTimeUntil(dateString) {
+            const now = new Date();
+            const target = new Date(dateString);
+            const diff = target - now;
+            
+            if (diff < 0) return 'Started';
+            
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            
+            if (hours > 24) {
+                const days = Math.floor(hours / 24);
+                return `In ${days} day${days > 1 ? 's' : ''}`;
+            }
+            
+            if (hours > 0) return `In ${hours}h ${minutes}m`;
+            return `In ${minutes}m`;
+        }
+
+        function getSubjectInfo(subjectId) {
+            return MOCK_DATA.subjects.find(s => s.id === subjectId) || {};
+        }
+
+        // ========================================
+        // Authentication
+        // ========================================
+        
+        function handleLogin(email, password) {
+            const user = MOCK_DATA.users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showDashboard();
+                return true;
+            }
+            
+            alert('Invalid credentials. Please use demo accounts.');
+            return false;
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('dashboardPage').classList.add('hidden');
+        }
+
+        function checkAuth() {
+            const stored = localStorage.getItem('currentUser');
+            if (stored) {
+                currentUser = JSON.parse(stored);
+                showDashboard();
+            }
+        }
+
+        // ========================================
+        // Dashboard Navigation
+        // ========================================
+        
+        function showDashboard() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('dashboardPage').classList.remove('hidden');
+            
+            // Update user info
+            document.getElementById('navUserName').textContent = currentUser.name;
+            document.getElementById('navUserAvatar').src = currentUser.avatar;
+            document.getElementById('sidebarUserName').textContent = currentUser.name;
+            document.getElementById('sidebarUserEmail').textContent = currentUser.email;
+            document.getElementById('sidebarUserAvatar').src = currentUser.avatar;
+            document.getElementById('sidebarUserRole').innerHTML = `
+                <span class="px-3 py-1 bg-${getRoleColor(currentUser.role)}-100 dark:bg-${getRoleColor(currentUser.role)}-900 text-${getRoleColor(currentUser.role)}-600 dark:text-${getRoleColor(currentUser.role)}-300 text-xs rounded-full capitalize">
+                    ${currentUser.role}
+                </span>
+            `;
+            
+            renderSidebar();
+            renderContent('overview');
+        }
+
+        function getRoleColor(role) {
+            const colors = {
+                student: 'blue',
+                tutor: 'green',
+                admin: 'red'
+            };
+            return colors[role] || 'gray';
+        }
+
+        function renderSidebar() {
+            const navItems = {
+                student: [
+                    { id: 'overview', icon: 'fa-home', label: 'Dashboard' },
+                    { id: 'sessions', icon: 'fa-video', label: 'Live Sessions' },
+                    { id: 'subjects', icon: 'fa-book', label: 'My Subjects' },
+                    { id: 'recordings', icon: 'fa-play-circle', label: 'Recordings' },
+                    { id: 'attendance', icon: 'fa-calendar-check', label: 'Attendance' }
+                ],
+                tutor: [
+                    { id: 'overview', icon: 'fa-home', label: 'Dashboard' },
+                    { id: 'sessions', icon: 'fa-video', label: 'My Sessions' },
+                    { id: 'create-session', icon: 'fa-plus-circle', label: 'Create Session' },
+                    { id: 'students', icon: 'fa-users', label: 'Students' },
+                    { id: 'recordings', icon: 'fa-upload', label: 'Upload Recording' }
+                ],
+                admin: [
+                    { id: 'overview', icon: 'fa-chart-line', label: 'Analytics' },
+                    { id: 'users', icon: 'fa-users-cog', label: 'Manage Users' },
+                    { id: 'sessions', icon: 'fa-video', label: 'All Sessions' },
+                    { id: 'subjects', icon: 'fa-book', label: 'Subjects' },
+                    { id: 'reports', icon: 'fa-file-alt', label: 'Reports' }
+                ]
+            };
+
+            const items = navItems[currentUser.role] || navItems.student;
+            const html = items.map(item => `
+                <button onclick="renderContent('${item.id}')" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition ${currentView === item.id ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : ''}">
+                    <i class="fas ${item.icon} w-5"></i>
+                    <span>${item.label}</span>
+                </button>
+            `).join('');
+            
+            document.getElementById('sidebarNav').innerHTML = html;
+        }
+
+        // ========================================
+        // Content Rendering
+        // ========================================
+        
+        function renderContent(view) {
+            currentView = view;
+            renderSidebar();
+            
+            const contentArea = document.getElementById('contentArea');
+            
+            switch (currentUser.role) {
+                case 'student':
+                    renderStudentContent(view, contentArea);
+                    break;
+                case 'tutor':
+                    renderTutorContent(view, contentArea);
+                    break;
+                case 'admin':
+                    renderAdminContent(view, contentArea);
+                    break;
+            }
+        }
+
+        // ========================================
+        // Student Dashboard Content
+        // ========================================
+        
+        function renderStudentContent(view, container) {
+            switch (view) {
+                case 'overview':
+                    renderStudentOverview(container);
+                    break;
+                case 'sessions':
+                    renderStudentSessions(container);
+                    break;
+                case 'subjects':
+                    renderStudentSubjects(container);
+                    break;
+                case 'recordings':
+                    renderRecordingsLibrary(container);
+                    break;
+                case 'attendance':
+                    renderAttendance(container);
+                    break;
+                default:
+                    renderStudentOverview(container);
+            }
+        }
+
+        function renderStudentOverview(container) {
+            const upcomingSessions = MOCK_DATA.sessions.filter(s => 
+                s.students.includes(currentUser.id) && 
+                new Date(s.date) > new Date() &&
+                s.status !== 'completed'
+            );
+            
+            const nextSession = upcomingSessions.sort((a, b) => new Date(a.date) - new Date(b.date))[0];
+            
+            const attendanceRate = calculateAttendanceRate(currentUser.id);
+            const totalHours = calculateTotalHours(currentUser.id);
+            
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold mb-2">Welcome back, ${currentUser.name.split(' ')[0]}! 👋</h1>
+                    <p class="opacity-70">Here's what's happening with your classes today.</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="card-bg border rounded-xl p-6 hover-lift">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-book-reader text-blue-600 dark:text-blue-400 text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold">${currentUser.enrolledSubjects.length}</span>
+                        </div>
+                        <h3 class="text-sm opacity-70">Enrolled Subjects</h3>
+                    </div>
+                    
+                    <div class="card-bg border rounded-xl p-6 hover-lift">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-calendar-check text-green-600 dark:text-green-400 text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold">${attendanceRate}%</span>
+                        </div>
+                        <h3 class="text-sm opacity-70">Attendance Rate</h3>
+                    </div>
+                    
+                    <div class="card-bg border rounded-xl p-6 hover-lift">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-clock text-purple-600 dark:text-purple-400 text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold">${totalHours}</span>
+                        </div>
+                        <h3 class="text-sm opacity-70">Hours Learned</h3>
+                    </div>
+                    
+                    <div class="card-bg border rounded-xl p-6 hover-lift">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-video text-orange-600 dark:text-orange-400 text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold">${upcomingSessions.length}</span>
+                        </div>
+                        <h3 class="text-sm opacity-70">Upcoming Sessions</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Next Session Card -->
+                    <div class="lg:col-span-2">
+                        <h2 class="text-xl font-semibold mb-4">Next Live Session</h2>
+                        ${nextSession ? `
+                            <div class="card-bg border rounded-xl p-6 hover-lift">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-16 h-16 bg-gradient-to-br from-${getSubjectInfo(nextSession.subject).color}-400 to-${getSubjectInfo(nextSession.subject).color}-600 rounded-xl flex items-center justify-center">
+                                            <i class="fas ${getSubjectInfo(nextSession.subject).icon} text-white text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-semibold text-lg">${nextSession.title}</h3>
+                                            <p class="text-sm opacity-70">${nextSession.tutor}</p>
+                                            <p class="text-sm opacity-70 mt-1">
+                                                <i class="fas fa-calendar mr-1"></i>${formatDate(nextSession.date)}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400 text-xs rounded-full flex items-center">
+                                        <span class="w-2 h-2 bg-yellow-500 rounded-full mr-2 session-live"></span>
+                                        ${getTimeUntil(nextSession.date)}
+                                    </span>
+                                </div>
+                                
+                                <div class="flex items-center justify-between pt-4 border-t">
+                                    <div class="flex items-center space-x-4 text-sm opacity-70">
+                                        <span><i class="fas fa-clock mr-1"></i>${nextSession.duration} min</span>
+                                        <span><i class="fas fa-users mr-1"></i>${nextSession.students.length} students</span>
+                                    </div>
+                                    <button onclick="joinSession('${nextSession.meetingLink}')" class="px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:opacity-90 transition">
+                                        <i class="fas fa-video mr-2"></i>Join Class
+                                    </button>
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="card-bg border rounded-xl p-12 text-center">
+                                <i class="fas fa-calendar-times text-4xl opacity-30 mb-4"></i>
+                                <p class="opacity-70">No upcoming sessions scheduled</p>
+                            </div>
+                        `}
+                        
+                        <!-- Recent Recordings -->
+                        <h2 class="text-xl font-semibold mt-8 mb-4">Recent Recordings</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${MOCK_DATA.recordings.slice(0, 2).map(rec => `
+                                <div class="card-bg border rounded-xl overflow-hidden hover-lift cursor-pointer">
+                                    <img src="${rec.thumbnail}" alt="${rec.title}" class="w-full h-40 object-cover" loading="lazy">
+                                    <div class="p-4">
+                                        <h3 class="font-semibold mb-1">${rec.title}</h3>
+                                        <p class="text-sm opacity-70 mb-2">${rec.tutor}</p>
+                                        <div class="flex items-center justify-between text-xs opacity-70">
+                                            <span><i class="fas fa-clock mr-1"></i>${rec.duration} min</span>
+                                            <span>${formatDate(rec.date)}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Widgets -->
+                    <div class="space-y-6">
+                        <!-- My Subjects -->
+                        <div class="card-bg border rounded-xl p-6">
+                            <h3 class="font-semibold mb-4">My Subjects</h3>
+                            <div class="space-y-3">
+                                ${currentUser.enrolledSubjects.map(subId => {
+                                    const subject = getSubjectInfo(subId);
+                                    return `
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-3">
+                                                <div class="w-10 h-10 bg-${subject.color}-100 dark:bg-${subject.color}-900/30 rounded-lg flex items-center justify-center">
+                                                    <i class="fas ${subject.icon} text-${subject.color}-600 dark:text-${subject.color}-400"></i>
+                                                </div>
+                                                <span class="font-medium">${subject.name}</span>
+                                            </div>
+                                            <i class="fas fa-chevron-right opacity-30"></i>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="card-bg border rounded-xl p-6">
+                            <h3 class="font-semibold mb-4">Quick Actions</h3>
+                            <div class="space-y-2">
+                                <button onclick="renderContent('sessions')" class="w-full px-4 py-3 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/30 transition text-left">
+                                    <i class="fas fa-video mr-2"></i>View All Sessions
+                                </button>
+                                <button onclick="renderContent('recordings')" class="w-full px-4 py-3 bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 rounded-lg hover:bg-purple-100 dark:hover:bg-purple-900/30 transition text-left">
+                                    <i class="fas fa-play-circle mr-2"></i>Browse Recordings
+                                </button>
+                                <button onclick="renderContent('attendance')" class="w-full px-4 py-3 bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 rounded-lg hover:bg-green-100 dark:hover:bg-green-900/30 transition text-left">
+                                    <i class="fas fa-calendar-check mr-2"></i>Check Attendance
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStudentSessions(container) {
+            const sessions = MOCK_DATA.sessions.filter(s => s.students.includes(currentUser.id));
+            
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold mb-2">Live Sessions</h1>
+                    <p class="opacity-70">Manage and join your live tutoring sessions</p>
+                </div>
+
+                <div class="space-y-4">
+                    ${sessions.map(session => {
+                        const subject = getSubjectInfo(session.subject);
+                        const isUpcoming = new Date(session.date) > new Date() && session.status !== 'completed';
+                        const isPast = session.status === 'completed';
+                        
+                        return `
+                            <div class="card-bg border rounded-xl p-6 hover-lift">
+                                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-16 h-16 bg-gradient-to-br from-${subject.color}-400 to-${subject.color}-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                                            <i class="fas ${subject.icon} text-white text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-semibold text-lg mb-1">${session.title}</h3>
+                                            <p class="text-sm opacity-70">${session.tutor}</p>
+                                            <div class="flex flex-wrap items-center gap-3 mt-2 text-sm opacity-70">
+                                                <span><i class="fas fa-calendar mr-1"></i>${formatDate(session.date)}</span>
+                                                <span><i class="fas fa-clock mr-1"></i>${session.duration} min</span>
+                                                <span><i class="fas fa-users mr-1"></i>${session.students.length} students</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center gap-3">
+                                        ${isUpcoming ? `
+                                            <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-400 text-xs rounded-full">
+                                                ${getTimeUntil(session.date)}
+                                            </span>
+                                            <button onclick="joinSession('${session.meetingLink}')" class="px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:opacity-90 transition whitespace-nowrap">
+                                                <i class="fas fa-video mr-2"></i>Join
+                                            </button>
+                                        ` : isPast ? `
+                                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs rounded-full">
+                                                Completed
+                                            </span>
+                                            ${session.recordingUrl ? `
+                                                <button onclick="window.open('${session.recordingUrl}', '_blank')" class="px-6 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition whitespace-nowrap">
+                                                    <i class="fas fa-play-circle mr-2"></i>Watch
+                                                </button>
+                                            ` : ''}
+                                        ` : `
+                                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs rounded-full">
+                                                Scheduled
+                                            </span>
+                                        `}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderStudentSubjects(container) {
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold mb-2">My Subjects</h1>
+                    <p class="opacity-70">Your enrolled subjects and progress</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${currentUser.enrolledSubjects.map(subId => {
+                        const subject = getSubjectInfo(subId);
+                        const sessionsCount = MOCK_DATA.sessions.filter(s => 
+                            s.subject === subId && s.students.includes(currentUser.id)
+                        ).length;
+                        
+                        return `
+                            <div class="card-bg border rounded-xl p-6 hover-lift">
+                                <div class="w-16 h-16 bg-gradient-to-br from-${subject.color}-400 to-${subject.color}-600 rounded-xl flex items-center justify-center mb-4">
+                                    <i class="fas ${subject.icon} text-white text-3xl"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold mb-2">${subject.name}</h3>
+                                <div class="space-y-2 text-sm opacity-70">
+                                    <p><i class="fas fa-video mr-2"></i>${sessionsCount} Sessions</p>
+                                    <p><i class="fas fa-user-tie mr-2"></i>Dr. Michael Chen</p>
+                                </div>
+                                <button class="w-full mt-4 px-4 py-2 bg-${subject.color}-50 dark:bg-${subject.color}-900/20 text-${subject.color}-600 dark:text-${subject.color}-400 rounded-lg hover:bg-${subject.color}-100 dark:hover:bg-${subject.color}-900/30 transition">
+                                    View Details
+                                </button>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderRecordingsLibrary(container) {
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold mb-2">Recorded Sessions</h1>
+                    <p class="opacity-70">Access all your class recordings</p>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="card-bg border rounded-xl p-4 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="md:col-span-2">
+                            <input type="text" id="recordingSearch" placeholder="Search recordings..." class="w-full px-4 py-2 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <select id="subjectFilter" class="px-4 py-2 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">All Subjects</option>
+                            ${MOCK_DATA.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+                        </select>
+                        <select id="dateFilter" class="px-4 py-2 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">All Time</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Recordings Grid -->
+                <div id="recordingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${MOCK_DATA.recordings.map(rec => {
+                        const subject = getSubjectInfo(rec.subject);
+                        return `
+                            <div class="card-bg border rounded-xl overflow-hidden hover-lift cursor-pointer recording-item" data-subject="${rec.subject}" data-title="${rec.title.toLowerCase()}">
+                                <div class="relative">
+                                    <img src="${rec.thumbnail}" alt="${rec.title}" class="w-full h-48 object-cover" loading="lazy">
+                                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                                        <button onclick="window.open('${rec.url}', '_blank')" class="w-16 h-16 bg-white rounded-full flex items-center justify-center">
+                                            <i class="fas fa-play text-blue-600 text-2xl ml-1"></i>
+                                        </button>
+                                    </div>
+                                    <span class="absolute top-3 right-3 px-2 py-1 bg-black bg-opacity-70 text-white text-xs rounded">
+                                        ${rec.duration} min
+                                    </span>
+                                </div>
+                                <div class="p-4">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <div class="w-8 h-8 bg-${subject.color}-100 dark:bg-${subject.color}-900/30 rounded flex items-center justify-center">
+                                            <i class="fas ${subject.icon} text-${subject.color}-600 dark:text-${subject.color}-400 text-sm"></i>
+                                        </div>
+                                        <span class="text-xs opacity-70">${subject.name}</span>
+                                    </div>
+                                    <h3 class="font-semibold mb-1">${rec.title}</h3>
+                                    <p class="text-sm opacity-70 mb-3">${rec.tutor}</p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs opacity-70">${formatDate(rec.date)}</span>
+                                        <button onclick="downloadRecording('${rec.url}')" class="text-blue-600 dark:text-blue-400 hover:underline text-sm">
+                                            <i class="fas fa-download mr-1"></i>Download
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            // Add search functionality
+            setTimeout(() => {
+                document.getElementById('recordingSearch')?.addEventListener('input', filterRecordings);
+                document.getElementById('subjectFilter')?.addEventListener('change', filterRecordings);
+            }, 100);
+        }
+
+        function filterRecordings() {
+            const searchTerm = document.getElementById('recordingSearch')?.value.toLowerCase() || '';
+            const subjectFilter = document.getElementById('subjectFilter')?.value || '';
+            
+            document.querySelectorAll('.recording-item').forEach(item => {
+                const title = item.dataset.title || '';
+                const subject = item.dataset.subject || '';
+                
+                const matchesSearch = title.includes(searchTerm);
+                const matchesSubject = !subjectFilter || subject === subjectFilter;
+                
+                item.style.display = matchesSearch && matchesSubject ? 'block' : 'none';
+            });
+        }
+
+        function renderAttendance(container) {
+            const attendanceRecords = MOCK_DATA.sessions
+                .filter(s => s.students.includes(currentUser.id) && s.status === 'completed')
+                .map(session => {
+                    const record = MOCK_DATA.attendance.find(a => a.sessionId === session.id && a.studentId === currentUser.id);
+                    return { session, record };
+                });
+
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold mb-2">Attendance Record</h1>
+                    <p class="opacity-70">Your class attendance history</p>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="card-bg border rounded-xl p-6">
+                        <div class="text-3xl font-bold mb-2">${calculateAttendanceRate(currentUser.id)}%</div>
+                        <p class="text-sm opacity-70">Overall Attendance</p>
+                    </div>
+                    <div class="card-bg border rounded-xl p-6">
+                        <div class="text-3xl font-bold mb-2">${attendanceRecords.filter(r => r.record?.status === 'present').length}</div>
+                        <p class="text-sm opacity-70">Classes Attended</p>
+                    </div>
+                    <div class="card-bg border rounded-xl p-6">
+                        <div class="text-3xl font-bold mb-2">${calculateTotalHours(currentUser.id)}h</div>
+                        <p class="text-sm opacity-70">Total Learning Time</p>
+                    </div>
+                </div>
+
+                <!-- Attendance List -->
+                <div class="card-bg border rounded-xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 dark:bg-gray-800">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Session</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Subject</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Date</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Duration</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y">
+                                ${attendanceRecords.map(({ session, record }) => {
+                                    const subject = getSubjectInfo(session.subject);
+                                    const status = record ? 'Present' : 'Absent';
+                                    const statusColor = record ? 'green' : 'red';
+                                    
+                                    return `
+                                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-800">
+                                            <td class="px-6 py-4">
+                                                <div class="font-medium">${session.title}</div>
+                                                <div class="text-sm opacity-70">${session.tutor}</div>
+                                            </td>
+                                            <td class="px-6 py-4">
+                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-${subject.color}-100 dark:bg-${subject.color}-900/30 text-${subject.color}-600 dark:text-${subject.color}-400">
+                                                    ${subject.name}
+                                                </span>
+                                            </td>
+                                            <td class="px-6 py-4 text-sm">${formatDate(session.date)}</td>
+                                            <td class="px-6 py-4 text-sm">${record?.duration || session.duration} min</td>
+                                            <td class="px-6 py-4">
+                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-${statusColor}-100 dark:bg-${statusColor}-900/30 text-${statusColor}-600 dark:text-${statusColor}-400">
+                                                    ${status}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ========================================
+        // Tutor Dashboard Content
+        // ========================================
+        
+        function renderTutorContent(view, container) {
+            switch (view) {
+                case 'overview':
+                    renderTutorOverview(container);
+                    break;
+                case 'sessions':
+                    renderTutorSessions(container);
+                    break;
+                case 'create-session':
+                    renderCreateSession(container);
+                    break;
+                case 'students':
+                    renderTutorStudents(container);
+                    break;
+                case 'recordings':
+                    renderUploadRecording(container);
+                    break;
+                default:
+                    renderTutorOverview(container);
+            }
+        }
+
+        function renderTutorOverview(container) {
+            const mySessions = MOCK_DATA.sessions.filter(s => s.tutor === currentUser.name);
+            const upcomingSessions = mySessions.filter(s => new Date(s.date) > new Date() && s.status !== 'completed');
+            const totalStudents = new Set(mySessions.flatMap(s => s.students)).size;
+
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold mb-2">Tutor Dashboard</h1>
+                    <p class="opacity-70">Manage your sessions and students</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="card-bg border rounded-xl p-6 hover-lift">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-video text-blue-600 dark:text-blue-400 text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold">${mySessions.length}</span>
+                        </div>
+                        <h3 class="text-sm opacity-70">Total Sessions</h3>
+                    </div>
+                    
+                    <div class="card-bg border rounded-xl p-6 hover-lift">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-green-600 dark:text-green-400 text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold">${totalStudents}</span>
+                        </div>
+                        <h3 class="text-sm opacity-70">Total Students</h3>
+                    </div>
+                    
+                    <div class="card-bg border rounded-xl p-6 hover-lift">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-calendar-alt text-purple-600 dark:text-purple-400 text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold">${upcomingSessions.length}</span>
+                        </div>
+                        <h3 class="text-sm opacity-70">Upcoming Sessions</h3>
+                    </div>
+                    
+                    <div class="card-bg border rounded-xl p-6 hover-lift">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-star text-orange-600 dark:text-orange-400 text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold">4.8</span>
+                        </div>
+                        <h3 class="text-sm opacity-70">Average Rating</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Quick Actions -->
+                        <div class="card-bg border rounded-xl p-6">
+                            <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <button onclick="renderContent('create-session')" class="p-6 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-xl hover:shadow-lg transition">
+                                    <i class="fas fa-plus-circle text-3xl text-blue-600 dark:text-blue-400 mb-3"></i>
+                                    <h3 class="font-semibold">Create New Session</h3>
+                                    <p class="text-sm opacity-70 mt-1">Schedule a live class</p>
+                                </button>
+                                <button onclick="renderContent('recordings')" class="p-6 bg-gradient-to-br from-green-50 to-teal-50 dark:from-green-900/20 dark:to-teal-900/20 rounded-xl hover:shadow-lg transition">
+                                    <i class="fas fa-upload text-3xl text-green-600 dark:text-green-400 mb-3"></i>
+                                    <h3 class="font-semibold">Upload Recording</h3>
+                                    <p class="text-sm opacity-70 mt-1">Share session videos</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Upcoming Sessions -->
+                        <div class="card-bg border rounded-xl p-6">
+                            <h2 class="text-xl font-semibold mb-4">Upcoming Sessions</h2>
+                            <div class="space-y-3">
+                                ${upcomingSessions.slice(0, 3).map(session => {
+                                    const subject = getSubjectInfo(session.subject);
+                                    return `
+                                        <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                                            <div class="flex items-center space-x-3">
+                                                <div class="w-12 h-12 bg-${subject.color}-100 dark:bg-${subject.color}-900/30 rounded-lg flex items-center justify-center">
+                                                    <i class="fas ${subject.icon} text-${subject.color}-600 dark:text-${subject.color}-400"></i>
+                                                </div>
+                                                <div>
+                                                    <h4 class="font-medium">${session.title}</h4>
+                                                    <p class="text-sm opacity-70">${formatDate(session.date)}</p>
+                                                </div>
+                                            </div>
+                                            <button onclick="startSession('${session.meetingLink}')" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">
+                                                Start
+                                            </button>
+                                        </div>
+                                    `;
+                                }).join('') || '<p class="text-center py-8 opacity-70">No upcoming sessions</p>'}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="space-y-6">
+                        <!-- My Subjects -->
+                        <div class="card-bg border rounded-xl p-6">
+                            <h3 class="font-semibold mb-4">My Subjects</h3>
+                            <div class="space-y-3">
+                                ${(currentUser.subjects || []).map(subId => {
+                                    const subject = getSubjectInfo(subId);
+                                    return `
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-3">
+                                                <div class="w-10 h-10 bg-${subject.color}-100 dark:bg-${subject.color}-900/30 rounded-lg flex items-center justify-center">
+                                                    <i class="fas ${subject.icon} text-${subject.color}-600 dark:text-${subject.color}-400"></i>
+                                                </div>
+                                                <span class="font-medium">${subject.name}</span>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="card-bg border rounded-xl p-6">
+                            <h3 class="font-semibold mb-4">Recent Activity</h3>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex items-start space-x-3">
+                                    <i class="fas fa-check-circle text-green-500 mt-0.5"></i>
+                                    <div>
+                                        <p class="font-medium">Session completed</p>
+                                        <p class="opacity-70 text-xs">2 hours ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <i class="fas fa-user-plus text-blue-500 mt-0.5"></i>
+                                    <div>
+                                        <p class="font-medium">New student enrolled</p>
+                                        <p class="opacity-70 text-xs">5 hours ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <i class="fas fa-upload text-purple-500 mt-0.5"></i>
+                                    <div>
+                                        <p class="font-medium">Recording uploaded</p>
+                                        <p class="opacity-70 text-xs">1 day ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderTutorSessions(container) {
+            const mySessions = MOCK_DATA.sessions.filter(s => s.tutor === currentUser.name);
+
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold mb-2">My Sessions</h1>
+                    <p class="opacity-70">Manage all your tutoring sessions</p>
+                </div>
+
+                <div class="space-y-4">
+                    ${mySessions.map(session => {
+                        const subject = getSubjectInfo(session.subject);
+                        const isUpcoming = new Date(session.date) > new Date() && session.status !== 'completed';
+                        
+                        return `
+                            <div class="card-bg border rounded-xl p-6 hover-lift">
+                                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-16 h-16 bg-gradient-to-br from-${subject.color}-400 to-${subject.color}-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                                            <i class="fas ${subject.icon} text-white text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-semibold text-lg mb-1">${session.title}</h3>
+                                            <div class="flex flex-wrap items-center gap-3 mt-2 text-sm opacity-70">
+                                                <span><i class="fas fa-calendar mr-1"></i>${formatDate(session.date)}</span>
+                                                <span><i class="fas fa-clock mr-1"></i>${session.duration} min</span>
+                                                <span><i class="fas fa-users mr-1"></i>${session.students.length} students</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center gap-3">
+                                        ${isUpcoming ? `
+                                            <button onclick="startSession('${session.meetingLink}')" class="px-6 py-2 bg-gradient-to-r from-green-500 to-teal-600 text-white rounded-lg font-semibold hover:opacity-90 transition">
+                                                <i class="fas fa-video mr-2"></i>Start Session
+                                            </button>
+                                            <button class="px-4 py-2 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        ` : `
+                                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs rounded-full">
+                                                Completed
+                                            </span>
+                                            <button onclick="viewAttendance(${session.id})" class="px-4 py-2 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+                                                <i class="fas fa-chart-bar mr-2"></i>View Stats
+                                            </button>
+                                        `}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderCreateSession(container) {
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold mb-2">Create New Session</h1>
+                    <p class="opacity-70">Schedule a live tutoring session</p>
+                </div>
+
+                <div class="max-w-3xl">
+                    <div class="card-bg border rounded-xl p-8">
+                        <form id="createSessionForm" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Session Title</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., Advanced Calculus">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Subject</label>
+                                    <select required class="w-full px-4 py-3 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="">Select Subject</option>
+                                        ${MOCK_DATA.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Date & Time</label>
+                                    <input type="datetime-local" required class="w-full px-4 py-3 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Duration (minutes)</label>
+                                    <input type="number" required class="w-full px-4 py-3 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="60" min="30" max="180">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Description</label>
+                                <textarea rows="4" class="w-full px-4 py-3 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Describe what will be covered in this session..."></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Meeting Platform</label>
+                                <select class="w-full px-4 py-3 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="jitsi">Jitsi Meet (Default)</option>
+                                    <option value="zoom">Zoom</option>
+                                    <option value="teams">Microsoft Teams</option>
+                                    <option value="custom">Custom Link</option>
+                                </select>
+                            </div>
+
+                            <div class="flex items-center space-x-4 pt-4">
+                                <button type="submit" class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:opacity-90 transition">
+                                    <i class="fas fa-plus-circle mr-2"></i>Create Session
+                                </button>
+                                <button type="button" onclick="renderContent('sessions')" class="px-6 py-3 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Generated Link Preview -->
+                    <div class="card-bg border rounded-xl p-6 mt-6">
+                        <h3 class="font-semibold mb-3">Auto-Generated Meeting Link</h3>
+                        <div class="flex items-center space-x-3">
+                            <input type="text" readonly value="https://meet.jit.si/educonnect-${Date.now()}" class="flex-1 px-4 py-2 rounded-lg border bg-gray-50 dark:bg-gray-800 text-sm">
+                            <button onclick="copyToClipboard(this.previousElementSibling.value)" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs opacity-70 mt-2">This link will be shared with enrolled students automatically</p>
+                    </div>
+                </div>
+            `;
+
+            setTimeout(() => {
+                document.getElementById('createSessionForm')?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('Session created successfully! (Demo mode - data not persisted)');
+                    renderContent('sessions');
+                });
+            }, 100);
+        }
+
+        function renderTutorStudents(container) {
+            const students = MOCK_DATA.users.filter(u => u.role === 'student');
+
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold mb-2">My Students</h1>
+                    <p class="opacity-70">Manage your student roster</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${students.map(student => {
+                        const attendanceRate = calculateAttendanceRate(student.id);
+                        return `
+                            <div class="card-bg border rounded-xl p-6 hover-lift">
+                                <div class="flex items-center space-x-4 mb-4">
+                                    <img src="${student.avatar}" alt="${student.name}" class="w-16 h-16 rounded-full">
+                                    <div>
+                                        <h3 class="font-semibold">${student.name}</h3>
+                                        <p class="text-sm opacity-70">${student.email}</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-2 text-sm mb-4">
+                                    <div class="flex justify-between">
+                                        <span class="opacity-70">Subjects:</span>
+                                        <span class="font-medium">${student.enrolledSubjects.length}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="opacity-70">Attendance:</span>
+                                        <span class="font-medium text-green-600 dark:text-green-400">${attendanceRate}%</span>
+                                    </div>
+                                </div>
+
+                                <button class="w-full px-4 py-2 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/30 transition">
+                                    <i class="fas fa-comment mr-2"></i>Send Message
+                                </button>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderUploadRecording(container) {
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold mb-2">Upload Recording</h1>
+                    <p class="opacity-70">Share session recordings with students</p>
+                </div>
+
+                <div class="max-w-3xl">
+                    <div class="card-bg border rounded-xl p-8">
+                        <form id="uploadRecordingForm" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Recording Title</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., Quantum Mechanics - Introduction">
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Subject</label>
+                                    <select required class="w-full px-4 py-3 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="">Select Subject</option>
+                                        ${MOCK_DATA.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Session Date</label>
+                                    <input type="date" required class="w-full px-4 py-3 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Video File</label>
+                                <div class="border-2 border-dashed rounded-xl p-12 text-center hover:border-blue-500 transition cursor-pointer">
+                                    <input type="file" accept="video/*" class="hidden" id="videoUpload">
+                                    <label for="videoUpload" class="cursor-pointer">
+                                        <i class="fas fa-cloud-upload-alt text-5xl opacity-30 mb-4"></i>
+                                        <p class="font-medium mb-1">Click to upload or drag and drop</p>
+                                        <p class="text-sm opacity-70">MP4, AVI, MKV up to 2GB</p>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Description</label>
+                                <textarea rows="4" class="w-full px-4 py-3 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Brief description of the content..."></textarea>
+                            </div>
+
+                            <div class="flex items-center space-x-4 pt-4">
+                                <button type="submit" class="px-6 py-3 bg-gradient-to-r from-green-500 to-teal-600 text-white rounded-lg font-semibold hover:opacity-90 transition">
+                                    <i class="fas fa-upload mr-2"></i>Upload Recording
+                                </button>
+                                <button type="button" onclick="renderContent('overview')" class="px-6 py-3 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+
+            setTimeout(() => {
+                document.getElementById('uploadRecordingForm')?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('Recording uploaded successfully! (Demo mode - file not actually uploaded)');
+                    renderContent('overview');
+                });
+            }, 100);
+        }
+
+        // ========================================
+        // Admin Dashboard Content
+        // ========================================
+        
+        function renderAdminContent(view, container) {
+            switch (view) {
+                case 'overview':
+                    renderAdminOverview(container);
+                    break;
+                case 'users':
+                    renderManageUsers(container);
+                    break;
+                case 'sessions':
+                    renderAllSessions(container);
+                    break;
+                case 'subjects':
+                    renderManageSubjects(container);
+                    break;
+                case 'reports':
+                    renderReports(container);
+                    break;
+                default:
+                    renderAdminOverview(container);
+            }
+        }
+
+        function renderAdminOverview(container) {
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold mb-2">Admin Analytics</h1>
+                    <p class="opacity-70">System overview and performance metrics</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="card-bg border rounded-xl p-6 hover-lift">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-blue-600 dark:text-blue-400 text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold">${MOCK_DATA.users.length}</span>
+                        </div>
+                        <h3 class="text-sm opacity-70">Total Users</h3>
+                        <p class="text-xs text-green-600 dark:text-green-400 mt-2">
+                            <i class="fas fa-arrow-up mr-1"></i>12% from last month
+                        </p>
+                    </div>
+                    
+                    <div class="card-bg border rounded-xl p-6 hover-lift">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-video text-purple-600 dark:text-purple-400 text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold">${MOCK_DATA.sessions.length}</span>
+                        </div>
+                        <h3 class="text-sm opacity-70">Total Sessions</h3>
+                        <p class="text-xs text-green-600 dark:text-green-400 mt-2">
+                            <i class="fas fa-arrow-up mr-1"></i>8% from last month
+                        </p>
+                    </div>
+                    
+                    <div class="card-bg border rounded-xl p-6 hover-lift">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-user-graduate text-green-600 dark:text-green-400 text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold">${MOCK_DATA.users.filter(u => u.role === 'student').length}</span>
+                        </div>
+                        <h3 class="text-sm opacity-70">Active Students</h3>
+                        <p class="text-xs text-green-600 dark:text-green-400 mt-2">
+                            <i class="fas fa-arrow-up mr-1"></i>15% from last month
+                        </p>
+                    </div>
+                    
+                    <div class="card-bg border rounded-xl p-6 hover-lift">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-chalkboard-teacher text-orange-600 dark:text-orange-400 text-xl"></i>
+                            </div>
+                            <span class="text-2xl font-bold">${MOCK_DATA.users.filter(u => u.role === 'tutor').length}</span>
+                        </div>
+                        <h3 class="text-sm opacity-70">Active Tutors</h3>
+                        <p class="text-xs text-green-600 dark:text-green-400 mt-2">
+                            <i class="fas fa-arrow-up mr-1"></i>5% from last month
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <!-- Sessions Chart -->
+                    <div class="card-bg border rounded-xl p-6">
+                        <h2 class="text-xl font-semibold mb-4">Sessions Overview</h2>
+                        <canvas id="sessionsChart" height="250"></canvas>
+                    </div>
+
+                    <!-- User Growth Chart -->
+                    <div class="card-bg border rounded-xl p-6">
+                        <h2 class="text-xl font-semibold mb-4">User Growth</h2>
+                        <canvas id="userGrowthChart" height="250"></canvas>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Subject Distribution -->
+                    <div class="card-bg border rounded-xl p-6">
+                        <h2 class="text-xl font-semibold mb-4">Subject Distribution</h2>
+                        <canvas id="subjectChart" height="300"></canvas>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="lg:col-span-2 card-bg border rounded-xl p-6">
+                        <h2 class="text-xl font-semibold mb-4">Recent System Activity</h2>
+                        <div class="space-y-3">
+                            <div class="flex items-start space-x-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                                <i class="fas fa-user-plus text-blue-600 dark:text-blue-400 mt-1"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">New student registered</p>
+                                    <p class="text-sm opacity-70">Sarah Johnson joined Mathematics</p>
+                                    <p class="text-xs opacity-50 mt-1">2 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                                <i class="fas fa-video text-green-600 dark:text-green-400 mt-1"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">Session completed</p>
+                                    <p class="text-sm opacity-70">Dr. Michael Chen - Quantum Mechanics</p>
+                                    <p class="text-xs opacity-50 mt-1">5 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3 p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                                <i class="fas fa-upload text-purple-600 dark:text-purple-400 mt-1"></i>
+                                <div class="flex-1">
+                                    <p class="font-medium">New recording uploaded</p>
+                                    <p class="text-sm opacity-70">Chemistry - Chemical Bonding</p>
+                                    <p class="text-xs opacity-50 mt-1">1 day ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Initialize Charts
+            setTimeout(() => {
+                initAdminCharts();
+            }, 100);
+        }
+
+        function initAdminCharts() {
+            // Sessions Chart
+            const sessionsCtx = document.getElementById('sessionsChart');
+            if (sessionsCtx) {
+                new Chart(sessionsCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [{
+                            label: 'Sessions',
+                            data: [12, 19, 15, 25, 22, 18, 10],
+                            backgroundColor: 'rgba(59, 130, 246, 0.5)',
+                            borderColor: 'rgb(59, 130, 246)',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            }
+
+            // User Growth Chart
+            const userGrowthCtx = document.getElementById('userGrowthChart');
+            if (userGrowthCtx) {
+                new Chart(userGrowthCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [
+                            {
+                                label: 'Students',
+                                data: [30, 45, 60, 75, 95, 120],
+                                borderColor: 'rgb(59, 130, 246)',
+                                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                                tension: 0.4
+                            },
+                            {
+                                label: 'Tutors',
+                                data: [5, 8, 12, 15, 18, 22],
+                                borderColor: 'rgb(16, 185, 129)',
+                                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                                tension: 0.4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+
+            // Subject Distribution
+            const subjectCtx = document.getElementById('subjectChart');
+            if (subjectCtx) {
+                new Chart(subjectCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: MOCK_DATA.subjects.map(s => s.name),
+                        datasets: [{
+                            data: [30, 25, 20, 15, 10],
+                            backgroundColor: [
+                                'rgba(59, 130, 246, 0.7)',
+                                'rgba(147, 51, 234, 0.7)',
+                                'rgba(16, 185, 129, 0.7)',
+                                'rgba(20, 184, 166, 0.7)',
+                                'rgba(239, 68, 68, 0.7)'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+        }
+
+        function renderManageUsers(container) {
+            container.innerHTML = `
+                <div class="mb-6 flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold mb-2">Manage Users</h1>
+                        <p class="opacity-70">Administer students, tutors, and administrators</p>
+                    </div>
+                    <button class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:opacity-90 transition">
+                        <i class="fas fa-user-plus mr-2"></i>Add New User
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="card-bg border rounded-xl p-4 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <input type="text" placeholder="Search users..." class="px-4 py-2 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <select class="px-4 py-2 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">All Roles</option>
+                            <option value="student">Students</option>
+                            <option value="tutor">Tutors</option>
+                            <option value="admin">Admins</option>
+                        </select>
+                        <select class="px-4 py-2 rounded-lg border bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                        <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">
+                            <i class="fas fa-filter mr-2"></i>Apply Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Users Table -->
+                <div class="card-bg border rounded-xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 dark:bg-gray-800">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">User</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Role</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Email</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Joined</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y">
+                                ${MOCK_DATA.users.map(user => `
+                                    <tr class="hover:bg-gray-50 dark:hover:bg-gray-800">
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center space-x-3">
+                                                <img src="${user.avatar}" alt="${user.name}" class="w-10 h-10 rounded-full">
+                                                <span class="font-medium">${user.name}</span>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-${getRoleColor(user.role)}-100 dark:bg-${getRoleColor(user.role)}-900/30 text-${getRoleColor(user.role)}-600 dark:text-${getRoleColor(user.role)}-400 capitalize">
+                                                ${user.role}
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm">${user.email}</td>
+                                        <td class="px-6 py-4">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400">
+                                                Active
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-4 text-sm">Jan 15, 2024</td>
+                                        <td class="px-6 py-4">
+                                            <div class="flex items-center space-x-2">
+                                                <button class="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded">
+                                                    <i class="fas fa-ban"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAllSessions(container) {
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold mb-2">Session Monitoring</h1>
+                    <p class="opacity-70">Monitor all live and scheduled sessions</p>
+                </div>
+
+                <div class="space-y-4">
+                    ${MOCK_DATA.sessions.map(session => {
+                        const subject = getSubjectInfo(session.subject);
+                        const isLive = new Date(session.date) <= new Date() && new Date(session.date) > new Date(Date.now() - session.duration * 60000);
+                        
+                        return `
+                            <div class="card-bg border rounded-xl p-6 hover-lift">
+                                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-16 h-16 bg-gradient-to-br from-${subject.color}-400 to-${subject.color}-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                                            <i class="fas ${subject.icon} text-white text-2xl"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-semibold text-lg mb-1">${session.title}</h3>
+                                            <p class="text-sm opacity-70 mb-2">${session.tutor}</p>
+                                            <div class="flex flex-wrap items-center gap-3 text-sm opacity-70">
+                                                <span><i class="fas fa-calendar mr-1"></i>${formatDate(session.date)}</span>
+                                                <span><i class="fas fa-clock mr-1"></i>${session.duration} min</span>
+                                                <span><i class="fas fa-users mr-1"></i>${session.students.length} students</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center gap-3">
+                                        ${isLive ? `
+                                            <span class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs rounded-full flex items-center">
+                                                <span class="w-2 h-2 bg-red-500 rounded-full mr-2 session-live"></span>
+                                                LIVE NOW
+                                            </span>
+                                        ` : session.status === 'completed' ? `
+                                            <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs rounded-full">
+                                                Completed
+                                            </span>
+                                        ` : `
+                                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs rounded-full">
+                                                Scheduled
+                                            </span>
+                                        `}
+                                        <button class="px-4 py-2 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+                                            <i class="fas fa-eye mr-2"></i>View Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function renderManageSubjects(container) {
+            container.innerHTML = `
+                <div class="mb-6 flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold mb-2">Manage Subjects</h1>
+                        <p class="opacity-70">Add and configure course subjects</p>
+                    </div>
+                    <button class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:opacity-90 transition">
+                        <i class="fas fa-plus-circle mr-2"></i>Add Subject
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${MOCK_DATA.subjects.map(subject => `
+                        <div class="card-bg border rounded-xl p-6 hover-lift">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-16 h-16 bg-gradient-to-br from-${subject.color}-400 to-${subject.color}-600 rounded-xl flex items-center justify-center">
+                                    <i class="fas ${subject.icon} text-white text-3xl"></i>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">${subject.name}</h3>
+                            <div class="space-y-2 text-sm opacity-70">
+                                <p><i class="fas fa-users mr-2"></i>45 Students Enrolled</p>
+                                <p><i class="fas fa-chalkboard-teacher mr-2"></i>3 Active Tutors</p>
+                                <p><i class="fas fa-video mr-2"></i>12 Sessions This Month</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderReports(container) {
+            container.innerHTML = `
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold mb-2">System Reports</h1>
+                    <p class="opacity-70">Generate and download comprehensive reports</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    ${[
+                        { title: 'Student Attendance Report', icon: 'fa-clipboard-check', color: 'blue' },
+                        { title: 'Session Analytics Report', icon: 'fa-chart-bar', color: 'purple' },
+                        { title: 'Tutor Performance Report', icon: 'fa-award', color: 'green' },
+                        { title: 'Financial Summary Report', icon: 'fa-dollar-sign', color: 'orange' },
+                        { title: 'User Engagement Report', icon: 'fa-users', color: 'teal' },
+                        { title: 'System Usage Report', icon: 'fa-server', color: 'red' }
+                    ].map(report => `
+                        <div class="card-bg border rounded-xl p-6 hover-lift cursor-pointer">
+                            <div class="flex items-center space-x-4 mb-4">
+                                <div class="w-14 h-14 bg-${report.color}-100 dark:bg-${report.color}-900/30 rounded-xl flex items-center justify-center">
+                                    <i class="fas ${report.icon} text-${report.color}-600 dark:text-${report.color}-400 text-2xl"></i>
+                                </div>
+                                <h3 class="font-semibold text-lg">${report.title}</h3>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="flex-1 px-4 py-2 bg-${report.color}-50 dark:bg-${report.color}-900/20 text-${report.color}-600 dark:text-${report.color}-400 rounded-lg hover:bg-${report.color}-100 dark:hover:bg-${report.color}-900/30 transition">
+                                    <i class="fas fa-eye mr-2"></i>Preview
+                                </button>
+                                <button class="flex-1 px-4 py-2 bg-${report.color}-500 text-white rounded-lg hover:bg-${report.color}-600 transition">
+                                    <i class="fas fa-download mr-2"></i>Download
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // ========================================
+        // Helper Functions
+        // ========================================
+        
+        function calculateAttendanceRate(studentId) {
+            const totalSessions = MOCK_DATA.sessions.filter(s => 
+                s.students.includes(studentId) && s.status === 'completed'
+            ).length;
+            
+            const attendedSessions = MOCK_DATA.attendance.filter(a => 
+                a.studentId === studentId && a.status === 'present'
+            ).length;
+            
+            if (totalSessions === 0) return 0;
+            return Math.round((attendedSessions / totalSessions) * 100);
+        }
+
+        function calculateTotalHours(studentId) {
+            return MOCK_DATA.attendance
+                .filter(a => a.studentId === studentId)
+                .reduce((total, a) => total + (a.duration || 0), 0) / 60;
+        }
+
+        function joinSession(link) {
+            window.open(link, '_blank');
+            alert('Opening live session in new window...');
+        }
+
+        function startSession(link) {
+            window.open(link, '_blank');
+            alert('Starting live session...');
+        }
+
+        function downloadRecording(url) {
+            alert('Downloading recording... (Demo mode)');
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            alert('Link copied to clipboard!');
+        }
+
+        function viewAttendance(sessionId) {
+            alert(`Viewing attendance for session ${sessionId}`);
+        }
+
+        // ========================================
+        // Notifications
+        // ========================================
+        
+        function loadNotifications() {
+            const container = document.getElementById('notificationList');
+            if (!container) return;
+
+            container.innerHTML = MOCK_DATA.notifications.map(notif => `
+                <div class="p-4 rounded-lg ${notif.read ? 'bg-gray-50 dark:bg-gray-800' : 'bg-blue-50 dark:bg-blue-900/20'} cursor-pointer hover:shadow transition">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas ${notif.icon} ${notif.read ? 'text-gray-400' : 'text-blue-600 dark:text-blue-400'} mt-1"></i>
+                        <div class="flex-1">
+                            <h4 class="font-medium text-sm">${notif.title}</h4>
+                            <p class="text-xs opacity-70 mt-1">${notif.message}</p>
+                            <p class="text-xs opacity-50 mt-2">${new Date(notif.time).toLocaleString()}</p>
+                        </div>
+                        ${!notif.read ? '<span class="w-2 h-2 bg-blue-500 rounded-full mt-2"></span>' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ========================================
+        // Event Listeners
+        // ========================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Login Form
+            document.getElementById('loginForm')?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                handleLogin(email, password);
+            });
+
+            // Logout Button
+            document.getElementById('logoutBtn')?.addEventListener('click', handleLogout);
+
+            // Dark Mode Toggle
+            document.getElementById('darkModeToggle')?.addEventListener('click', function() {
+                isDarkMode = !isDarkMode;
+                document.body.classList.toggle('dark-mode');
+                document.body.classList.toggle('light-mode');
+                this.querySelector('i').classList.toggle('fa-moon');
+                this.querySelector('i').classList.toggle('fa-sun');
+ 
+            });
+
+            // Mobile Menu Toggle
+            document.getElementById('menuToggle')?.addEventListener('click', function() {
+                document.getElementById('sidebar')?.classList.toggle('-translate-x-full');
+            });
+
+            // Notifications
+            document.getElementById('notificationBtn')?.addEventListener('click', function() {
+                const panel = document.getElementById('notificationPanel');
+                panel?.classList.toggle('translate-x-full');
+                loadNotifications();
+            });
+
+            document.getElementById('closeNotifications')?.addEventListener('click', function() {
+                document.getElementById('notificationPanel')?.classList.add('translate-x-full');
+            });
+
+            // Check if user is already logged in
+            checkAuth();
+        });
+    </script>
+
+</body></html>

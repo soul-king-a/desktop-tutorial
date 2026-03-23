@@ -1,0 +1,11 @@
+node_modules/
+vendor/
+*.log
+.env
+includes/database.sql
+.DS_Store
+Thumbs.db
+*.bak
+*.swp
+build/
+dist/
