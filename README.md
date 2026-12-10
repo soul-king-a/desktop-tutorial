@@ -1,30 +1,53 @@
-# Welcome to GitHub Desktop!
-
-This is your README. READMEs are where you can communicate what your project is and how to use it.
-
-Write your name on line 6, save it, and then head back to GitHub Desktop.
->>>>>>>Sonkeng ivan
-=======
 # Tutora
 
-Online tutoring platform with MiroTalk video sessions.
+Tutora is an online tutoring platform that helps tutors and students manage lessons, video sessions, and reminders.
 
 ## Features
-- Tutor/Student dashboards
-- Session management with MiroTalk integration
+
+- Tutor and student dashboards
+- Session management
+- MiroTalk video sessions
 - Admin panel
 - Email reminders
-- PHP/MySQL backend
+- PHP and MySQL backend
+
+## Tech Stack
+
+- PHP
+- MySQL
+- HTML
+- CSS
+- JavaScript
+- MiroTalk
+
+## Requirements
+
+- XAMPP or an equivalent Apache and MySQL environment
+- PHP
+- MySQL
 
 ## Setup
-1. Configure `includes/config.php` with DB creds
-2. Import `includes/database.sql`
-3. Run XAMPP Apache/MySQL
-4. Access http://localhost/tutora
-=======
-# Welcome to GitHub Desktop!
 
-This is your README. READMEs are where you can communicate what your project is and how to use it.
+1. Configure `includes/config.php` with the database credentials.
+2. Import `includes/database.sql` into MySQL.
+3. Start Apache and MySQL in XAMPP.
+4. Open `http://localhost/tutora` in your browser.
 
-Write your name on line 6, save it, and then head back to GitHub Desktop.
->>>>>>> 8f567b0e94be5422f6b44b878460f29cbd6353ce
+## Project Structure
+
+```text
+Tutora/
+├── includes/       # Configuration and database setup
+├── assets/         # Images, styles, and scripts
+├── admin/          # Administrator interface
+├── tutor/          # Tutor interface
+└── student/        # Student interface
+```
+
+## Contributing
+
+Contributions are welcome. Please create a feature branch, make your changes, and open a pull request with a clear description.
+
+## License
+
+License information will be added here.
